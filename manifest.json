@@ -113,9 +113,9 @@
       "steam_arch": 64,
       "file": "cardfarm.lua",
       "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x64/cardfarm.lua",
-      "sha256": "d87289fb985c1df6176a0998b54a6631b9923ea009c182a0ad6144bbfaa66cb3",
-      "version": "2026.12.21-1",
-      "desc": "owned-and-in-library game list for paws' Card Farmer"
+      "sha256": "0a61e0a58d1ba526dd319960f1f69beae366723e9184952a3ace7b0991877b64",
+      "version": "2026.12.21-2",
+      "desc": "owned-and-in-library list, and idles the game paws asks for through SLSsteam's IdleStatus"
     },
     {
       "name": "cardfarm",
@@ -123,9 +123,9 @@
       "steam_arch": 32,
       "file": "cardfarm.lua",
       "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x86/cardfarm.lua",
-      "sha256": "d87289fb985c1df6176a0998b54a6631b9923ea009c182a0ad6144bbfaa66cb3",
-      "version": "2026.12.21-1",
-      "desc": "owned-and-in-library game list for paws' Card Farmer"
+      "sha256": "0a61e0a58d1ba526dd319960f1f69beae366723e9184952a3ace7b0991877b64",
+      "version": "2026.12.21-2",
+      "desc": "owned-and-in-library list, and idles the game paws asks for through SLSsteam's IdleStatus"
     }
   ]
 }
