@@ -41,24 +41,17 @@
       ]
     },
     {
-      "name": "borr",
+      "name": "depotkeys",
       "role": "keys",
-      "steam_arch": 64,
-      "file": "borr.lua",
-      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x64/borr.lua",
-      "sha256": "51d9f1529784c9e8200d0e5f1c8edaa1d4e4733bf6cc8148607c4219273a69dd",
-      "version": "2026.11.23-1",
-      "desc": "looks up missing depot keys in Sudama's key list"
-    },
-    {
-      "name": "borr",
-      "role": "keys",
-      "steam_arch": 32,
-      "file": "borr.lua",
-      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x86/borr.lua",
-      "sha256": "51d9f1529784c9e8200d0e5f1c8edaa1d4e4733bf6cc8148607c4219273a69dd",
-      "version": "2026.11.23-1",
-      "desc": "looks up missing depot keys in Sudama's key list"
+      "steam_arch": "*",
+      "file": "depotkeys.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/depotkeys.lua",
+      "sha256": "993108a56b53a79a8b1805dea40339b1596683f94f5f15fb072798af9db37f33",
+      "version": "2026.12.24",
+      "desc": "looks up missing depot keys in Sudama's key list, writes them to paws-freshen.yaml",
+      "replaces": [
+        "borr"
+      ]
     },
     {
       "name": "anteiku",
