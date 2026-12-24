@@ -67,24 +67,17 @@
       ]
     },
     {
-      "name": "ccg",
+      "name": "healthcheck",
       "role": "health",
-      "steam_arch": 64,
-      "file": "ccg.lua",
-      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x64/ccg.lua",
-      "sha256": "2fc281a27ccf001e5c48a0a561505eac43766aa8246e79a6bf498a18e8d64a6e",
-      "version": "2026.11.23-1",
-      "desc": "startup check for the download setup"
-    },
-    {
-      "name": "ccg",
-      "role": "health",
-      "steam_arch": 32,
-      "file": "ccg.lua",
-      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x86/ccg.lua",
-      "sha256": "2fc281a27ccf001e5c48a0a561505eac43766aa8246e79a6bf498a18e8d64a6e",
-      "version": "2026.11.23-1",
-      "desc": "startup check for the download setup"
+      "steam_arch": "*",
+      "file": "healthcheck.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/healthcheck.lua",
+      "sha256": "1f18e31356086c8bd5b36e0a6c1857fd15fec37462c6e679734d2deba62952f2",
+      "version": "2026.12.24",
+      "desc": "checks the download setup when steam starts and when the config changes",
+      "replaces": [
+        "ccg"
+      ]
     },
     {
       "name": "cardfarm",
