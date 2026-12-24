@@ -54,24 +54,17 @@
       ]
     },
     {
-      "name": "anteiku",
+      "name": "configguard",
       "role": "config",
-      "steam_arch": 64,
-      "file": "anteiku.lua",
-      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x64/anteiku.lua",
-      "sha256": "1f2b0e8336e26c4d848e1f3838fdeb9ed8d26cbaf9b847175babb5db73f670d9",
-      "version": "2026.11.23-1",
-      "desc": "warns before losing AdditionalDepots and DecryptionKeys"
-    },
-    {
-      "name": "anteiku",
-      "role": "config",
-      "steam_arch": 32,
-      "file": "anteiku.lua",
-      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x86/anteiku.lua",
-      "sha256": "1f2b0e8336e26c4d848e1f3838fdeb9ed8d26cbaf9b847175babb5db73f670d9",
-      "version": "2026.11.23-1",
-      "desc": "warns before losing AdditionalDepots and DecryptionKeys"
+      "steam_arch": "*",
+      "file": "configguard.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/configguard.lua",
+      "sha256": "33b0bd5c3bbc4e2ab6e500b868be1393bcd75230e154f48fa294df3e8861a50d",
+      "version": "2026.12.24",
+      "desc": "keeps a copy of AdditionalDepots and DecryptionKeys and warns when the config loses them",
+      "replaces": [
+        "anteiku"
+      ]
     },
     {
       "name": "ccg",
