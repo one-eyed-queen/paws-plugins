@@ -3,9 +3,10 @@
 -- version: 2026.12.24
 -- desc: lists the games you can farm cards in and idles the one paws asks for
 
--- talks to paws through three files in SLSsteam's cache folder:
---   farm-games.txt   appid<TAB>name, every library app this account owns (written here)
---   farm-now.txt     appid<TAB>minutes<TAB>heartbeat, the game to idle (written by paws)
+-- talks to paws through four files in SLSsteam's cache folder:
+--   farm-cards.txt   appid<TAB>name, the games that have trading cards (written by paws)
+--   farm-games.txt   appid<TAB>name, the ones of those this account owns (written here)
+--   farm-now.txt     appid<TAB>minutes<TAB>heartbeat<TAB>name, the game to idle (written by paws)
 --   farm-status.txt  what is being idled right now (written here)
 
 CardFarm = CardFarm or { setup = false, last_tick = 0 }
@@ -95,100 +96,30 @@ local function cache_file(name)
     return directory .. "/cache/" .. name
 end
 
-local function steam_roots()
-    local out, seen = {}, {}
-    local function add(path)
-        if path and not seen[path] and exists(path .. "/steamapps/libraryfolders.vdf") then
-            seen[path] = true
-            out[#out + 1] = path
-        end
+-- which of the games paws asks about are owned. SLSsteam answers from steam's real licenses, not its unlocks
+local function answer_cards()
+    local path = cache_file("farm-cards.txt")
+    local asked = path and read_file(path)
+    if not asked or asked == CardFarm.answered or not SLS.steamEngine then
+        return
     end
-
-    local home = os.getenv("HOME")
-    if home then
-        add(home .. "/.steam/steam")
-        add(home .. "/.local/share/Steam")
-        add(home .. "/.steam/root")
-    end
-    local program_files = os.getenv("ProgramFiles(x86)") or os.getenv("ProgramFiles")
-    if program_files then
-        add(program_files .. "\\Steam")
-    end
-    return out
-end
-
-local function library_paths()
-    local out, seen = {}, {}
-    local function add(path)
-        if path and path ~= "" and not seen[path] then
-            seen[path] = true
-            out[#out + 1] = path
-        end
-    end
-
-    for _, root in ipairs(steam_roots()) do
-        add(root)
-        local text = read_file(root .. "/steamapps/libraryfolders.vdf")
-        if text then
-            for path in text:gmatch('"path"%s+"([^"]+)"') do
-                add(path:gsub("\\\\", "\\"))
-            end
-        end
-    end
-    return out
-end
-
-local function library_apps()
-    local apps = {}
-    for _, library in ipairs(library_paths()) do
-        local folder = library .. "/steamapps"
-        local listing = io.popen('ls "' .. folder .. '" 2>/dev/null')
-        if listing then
-            for entry in listing:lines() do
-                local appid = entry:match("^appmanifest_(%d+)%.acf$")
-                if appid then
-                    local text = read_file(folder .. "/" .. entry)
-                    local name = text and text:match('"name"%s+"([^"]*)"') or appid
-                    apps[appid] = name
-                end
-            end
-            listing:close()
-        end
-    end
-    return apps
-end
-
-local function rebuild()
     local user = SLS.steamEngine:getUser(0)
     if not user then
-        log.warn("[cardfarm] steam isn't ready yet, no user")
         return
     end
-    local rows, names, total = {}, {}, 0
-    for appid, name in pairs(library_apps()) do
+    local rows, total = {}, 0
+    for appid, name in asked:gmatch("(%d+)\t([^\n]*)\n") do
         total = total + 1
-        local ok, owned = pcall(function()
-            return user:isSubscribed(tonumber(appid))
-        end)
-        if ok and owned then
-            rows[#rows + 1] = appid .. "\t" .. name
-            names[appid] = name
+        if user:isSubscribed(tonumber(appid)) then
+            rows[#rows + 1] = appid .. "\t" .. name .. "\n"
         end
     end
-    table.sort(rows, function(a, b)
-        return tonumber(a:match("^(%d+)")) < tonumber(b:match("^(%d+)"))
-    end)
-    CardFarm.names = names
-    local path = cache_file("farm-games.txt")
-    if not path then
-        log.warn("[cardfarm] no config folder found")
-        return
+    if #rows == 0 then
+        return -- the licenses only arrive with the sign-in, so ask again on the next tick
     end
-    local body = "# cardfarm.lua: in your library AND owned by this account\n" .. table.concat(rows, "\n") .. "\n"
-    if write_file(path, body) then
-        log.info(string.format("[cardfarm] %d of %d library app(s) are owned - wrote %s", #rows, total, path))
-    else
-        log.warn("[cardfarm] couldn't write " .. path)
+    if write_file(cache_file("farm-games.txt"), table.concat(rows)) then
+        CardFarm.answered = asked
+        log.info(string.format("[cardfarm] %d of %d games with cards are owned", #rows, total))
     end
 end
 
@@ -256,14 +187,14 @@ local function read_request()
     if not text or text == "" then
         return nil
     end
-    local appid, beat = text:match("^(%d+)\t[%d%.]+\t(%d+)")
+    local appid, beat, name = text:match("^(%d+)\t[%d%.]+\t(%d+)\t?([^\n]*)")
     if not appid then
         return nil
     end
     if os.time() - tonumber(beat) > STALE then
         return nil -- paws stopped sending heartbeats: it's gone
     end
-    return tonumber(appid)
+    return tonumber(appid), name
 end
 
 local function reload_sls()
@@ -286,11 +217,16 @@ local function tick()
         return
     end
     CardFarm.last_tick = now
+    local ok, err = pcall(answer_cards)
+    if not ok then
+        log.warn("[cardfarm] couldn't check which games are owned: " .. tostring(err))
+    end
     local path = config_path()
     if not path then
         return
     end
-    local want = read_request() or 0
+    local want, title = read_request()
+    want = want or 0
     local have = current_idle(path)
     if have ~= want then
         -- remember what we just applied: after the reload the lua starts fresh, and if the
@@ -302,7 +238,6 @@ local function tick()
         if just_did then
             log.warn("[cardfarm] IdleStatus didn't take (wanted " .. want .. ", has " .. have .. "), not reloading again")
         else
-            local title = (CardFarm.names or {})[tostring(want)] or ""
             if set_idle(path, want, title) then
                 if guard then
                     write_file(guard, want .. "\t" .. now)
@@ -322,13 +257,9 @@ local function tick()
 end
 
 SLS.registerCallback("SLSsteam::configLoaded", function()
-    local ok, err = pcall(rebuild)
+    local ok, err = pcall(tick)
     if not ok then
         log.warn("[cardfarm] " .. tostring(err))
-    end
-    local ok2, err2 = pcall(tick)
-    if not ok2 then
-        log.warn("[cardfarm] " .. tostring(err2))
     end
 end)
 

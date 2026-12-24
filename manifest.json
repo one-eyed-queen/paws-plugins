@@ -85,7 +85,7 @@
       "steam_arch": "*",
       "file": "cardfarm.lua",
       "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/cardfarm.lua",
-      "sha256": "a49974624dafb41748c197f63e1673972a728ca9fb04fd8eaba50181174411d5",
+      "sha256": "b503e0744fabc30e4848b99427028c4c5951338251b40f93fb70bc18f376f64b",
       "version": "2026.12.24",
       "desc": "lists the games you can farm cards in and idles the one paws asks for"
     },
