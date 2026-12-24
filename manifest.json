@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "updated": "2026-12-21",
+  "updated": "2026-12-24",
   "repo": "https://github.com/one-eyed-queen/paws-plugins",
   "entries": [
     {
       "steam_arch": 64,
       "steam_build": "1792618285",
       "sls_version": "20261112130346",
-      "file": "owl.lua",
-      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x64/owl.lua",
-      "sha256": "80831c88fcc991c758f0834e71d1e24c519e0f351432c18357564d5c8572a3cb",
-      "version": "2026.11.23-x64-6",
+      "file": "download.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x64/download.lua",
+      "sha256": "a54b137711c5aab429fea041d84fb093bf56b31e10a3d0d59d5b07c3727d4ddd",
+      "version": "2026.12.24-x64",
       "pattern_set": "steam64-1792618285",
       "note": "verified against steamrt64/steamclient.so build 1792618285"
     },
@@ -18,12 +18,12 @@
       "steam_arch": 32,
       "steam_build": "*",
       "sls_version": "*",
-      "file": "oneeyeking.lua",
-      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x86/oneeyeking.lua",
-      "sha256": "4242d89e32405c4fa16e8c0ade9e28dbc1bc56480c9c49d9ee12dec7f483d656",
-      "version": "2026.11.23-x86-4",
+      "file": "download.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x86/download.lua",
+      "sha256": "c0afbde2e460672d20dfd556ac8dd7753862d367ed4543ded69c193567fa74f4",
+      "version": "2026.12.24-x86",
       "pattern_set": "steam32-legacy",
-      "note": "x86 download interceptor with MRC robustness and proxy fallback"
+      "note": "32-bit client, not updated for new steam builds"
     }
   ],
   "plugins": [
