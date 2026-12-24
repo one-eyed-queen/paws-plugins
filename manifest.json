@@ -9,7 +9,7 @@
       "sls_version": "20261112130346",
       "file": "download.lua",
       "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x64/download.lua",
-      "sha256": "a54b137711c5aab429fea041d84fb093bf56b31e10a3d0d59d5b07c3727d4ddd",
+      "sha256": "2d6918906656c03b2fbe79b518ebcab0b7cc9913750e0f279455edf94eeeca67",
       "version": "2026.12.24-x64",
       "pattern_set": "steam64-1792618285",
       "note": "verified against steamrt64/steamclient.so build 1792618285"
@@ -20,7 +20,7 @@
       "sls_version": "*",
       "file": "download.lua",
       "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x86/download.lua",
-      "sha256": "c0afbde2e460672d20dfd556ac8dd7753862d367ed4543ded69c193567fa74f4",
+      "sha256": "0a041a6531c3cf6aa202303e647c30e942e1a6c04763d295b58f6682ff32acb9",
       "version": "2026.12.24-x86",
       "pattern_set": "steam32-legacy",
       "note": "32-bit client, not updated for new steam builds"

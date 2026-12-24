@@ -80,11 +80,11 @@ Downloader.codes = {}
 Downloader.retryAfter = {}
 Downloader.providerState = {}
 
-Downloader.withLock = function(label, fallback, action)
+Downloader.withLock = function(fallback, action)
 	local ok, mutex = pcall(LuaMutex)
-	if not ok then return type(fallback) == "function" and fallback() or fallback end
-	local done, value = pcall(action, mutex)
-	if not done then value = type(fallback) == "function" and fallback() or fallback end
+	if not ok then return fallback() end
+	local done, value = pcall(action)
+	if not done then value = fallback() end
 	pcall(function() mutex:unlock() end)
 	return value
 end
@@ -136,7 +136,7 @@ end
 
 Downloader.onGetPackage = ffi.cast("GetPackage_t", function(cache, id, mask)
 	local result = nil
-	return Downloader.withLock("P", function() return result end, function()
+	return Downloader.withLock(function() return result end, function()
 		result = Downloader.getPackage(cache, id, mask)
 		if id ~= 0 or result == nil then return result end
 		if Downloader.package ~= nil and Downloader.package ~= result then
@@ -150,7 +150,7 @@ Downloader.onGetPackage = ffi.cast("GetPackage_t", function(cache, id, mask)
 	end)
 end)
 
-Downloader.keyToBytes = function(depot, key)
+Downloader.keyToBytes = function(key)
 	if #key ~= 64 then return nil end
 	local bytes = {}
 	for i = 1, 64, 2 do
@@ -163,13 +163,13 @@ end
 
 Downloader.onGetBinary = ffi.cast("GetBinary_t", function(store, bank, name, out, size)
 	local count = 0
-	return Downloader.withLock("B", function() return count end, function()
+	return Downloader.withLock(function() return count end, function()
 		count = Downloader.getBinary(store, bank, name, out, size)
 		local hit = ffi.string(name):match("%d+\\DecryptionKey")
 		if hit == nil then return count end
 		local key = Downloader.depotKeys[tonumber(hit:match("%d+"))]
 		if key == nil then return count end
-		local bytes = Downloader.keyToBytes(0, key)
+		local bytes = Downloader.keyToBytes(key)
 		if bytes == nil then return count end
 		for i = 0, #bytes - 1 do out[i] = bytes[i + 1] end
 		return #bytes
@@ -200,7 +200,7 @@ Downloader.clearCaches = function() Downloader.codes, Downloader.retryAfter, Dow
 Downloader.pruneCaches = function()
 	local now = os.time()
 	for key, value in pairs(Downloader.codes) do
-		if type(value) ~= "table" or now - (value.t or 0) >= Downloader.cacheSeconds then Downloader.codes[key] = nil end
+		if type(value) ~= "table" or now - (value.at or 0) >= Downloader.cacheSeconds then Downloader.codes[key] = nil end
 	end
 	for key, value in pairs(Downloader.retryAfter) do if value <= now then Downloader.retryAfter[key] = nil end end
 	local count = 0
@@ -211,32 +211,30 @@ end
 Downloader.coolingDown = function(name)
 	local state = Downloader.providerState[name]
 	if state == nil then return false end
-	if state.e <= os.time() then Downloader.providerState[name] = nil; return false end
+	if state.pausedUntil <= os.time() then Downloader.providerState[name] = nil; return false end
 	return true
 end
 
-Downloader.noteFailure = function(name, reason)
+Downloader.noteFailure = function(name)
 	local now = os.time()
-	local state = Downloader.providerState[name] or { c = 0, e = 0 }
-	state.c = state.c + 1
-	if state.c >= 3 then state.e = now + Downloader.retrySeconds; state.c = 0 end
+	local state = Downloader.providerState[name] or { failures = 0, pausedUntil = 0 }
+	state.failures = state.failures + 1
+	if state.failures >= 3 then state.pausedUntil = now + Downloader.retrySeconds; state.failures = 0 end
 	Downloader.providerState[name] = state
 end
 
 Downloader.askProvider = function(provider, manifest, timeout)
-	if Downloader.coolingDown(provider.name) then return nil, "cold" end
+	if Downloader.coolingDown(provider.name) then return nil end
 	local url = tostring(provider.url):gsub("/+$", "") .. "/" .. manifest
 	local ok, raw = pcall(curl.downloadString, url, timeout)
-	if not ok then Downloader.noteFailure(provider.name, "err"); return nil, "err" end
+	if not ok then Downloader.noteFailure(provider.name); return nil end
 	local code = Downloader.parseCode(raw, manifest)
 	if code == nil then
-		local reason = "bad"
-		if raw == nil or raw == "" then reason = "empty" end
-		Downloader.noteFailure(provider.name, reason)
-		return nil, reason
+		Downloader.noteFailure(provider.name)
+		return nil
 	end
 	Downloader.providerState[provider.name] = nil
-	return code, "ok"
+	return code
 end
 
 Downloader.requestCode = function(id)
@@ -246,23 +244,19 @@ Downloader.requestCode = function(id)
 	Downloader.pruneCaches()
 	local now = os.time()
 	local hit = Downloader.codes[manifest]
-	if hit ~= nil and now - (hit.t or 0) < Downloader.cacheSeconds then
-		return ffi.C.strtoull(hit.v, ffi.cast("char*", 0), 10)
+	if hit ~= nil and now - (hit.at or 0) < Downloader.cacheSeconds then
+		return ffi.C.strtoull(hit.code, ffi.cast("char*", 0), 10)
 	end
-	local untilTime = Downloader.retryAfter[manifest]
-	if untilTime ~= nil and untilTime > now then return nil end
+	local pausedUntil = Downloader.retryAfter[manifest]
+	if pausedUntil ~= nil and pausedUntil > now then return nil end
 	local deadline = now + Downloader.totalTimeout
-	local notes = {}
 	for _, provider in ipairs(Downloader.providers) do
 		local left = deadline - os.time()
-		if left < 1 then
-			notes[#notes + 1] = provider.name .. "=none"
-		else
+		if left >= 1 then
 			local timeout = math.max(1, math.min(provider.timeout or Downloader.requestTimeout, left))
-			local code, reason = Downloader.askProvider(provider, manifest, timeout)
-			notes[#notes + 1] = provider.name .. "=" .. reason
+			local code = Downloader.askProvider(provider, manifest, timeout)
 			if code ~= nil then
-				Downloader.codes[manifest] = { v = code, t = os.time() }
+				Downloader.codes[manifest] = { code = code, at = os.time() }
 				Downloader.retryAfter[manifest] = nil
 				return ffi.C.strtoull(code, ffi.cast("char*", 0), 10)
 			end
@@ -274,7 +268,7 @@ end
 
 Downloader.onGetManifestRequestCode = ffi.cast("GetManifestRequestCode_t", function(a, app, depot, manifest, branch, out)
 	local ok = false
-	return Downloader.withLock("M", function() return ok end, function()
+	return Downloader.withLock(function() return ok end, function()
 		ok = Downloader.getManifestRequestCode(a, app, depot, manifest, branch, out)
 		if out[0] ~= ffi.cast("uint64_t", 0) then return ok end
 		local code = Downloader.requestCode(manifest)
