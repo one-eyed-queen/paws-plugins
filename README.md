@@ -1,51 +1,50 @@
 # paws-plugins
 
-Version-pinned SLSsteam Lua plugins for [paws](https://github.com/one-eyed-queen/paws).
+Lua plugins for [SLSsteam](https://github.com/AceSLS/SLSsteam), installed by [paws](https://github.com/one-eyed-queen/paws).
 
-paws uses [`manifest.json`](manifest.json) to pick one download interceptor by Steam architecture, Steam client build and SLSsteam version. It also checks the installed SLSsteam word size, so an x86 plugin never lands on an x64 client. It verifies SHA-256 before installing anything as `~/.config/SLSsteam/plugins/download.lua`. The bundled x86 copy inside paws is only the offline fallback.
+| Plugin | What it does |
+|---|---|
+| `download` | Downloads for `AdditionalDepots`. paws installs the build that fits your Steam client and keeps it up to date |
+| `ticket` | Ownership ticket for apps whose own request fails |
+| `depotkeys` | Looks up missing depot keys, writes them to `paws-freshen.yaml` |
+| `configguard` | Keeps a copy of `AdditionalDepots` and `DecryptionKeys` in `paws-keyguard.yaml`, warns when the config loses them |
+| `healthcheck` | Checks the download setup when Steam starts and when the config changes |
+| `cardfarm` | Lists the games you can farm cards in and idles the one paws asks for |
+| `obfuscator` | Blanks personal details and adult games in the client, for streaming and screenshots |
 
-The optional plugins live under the manifest's `plugins` key. `paws plugins available` lists them, `paws plugins install <name>` fetches one, and **Plugins > From collection** does the same in the TUI. Dropping a plugin `.lua` (including `download.lua`) onto the paws window installs it; a game's depot-key `.lua` is still treated as game data.
+`download` and `obfuscator` depend on the client (`x64/`, `x86/`), the rest are in `common/`.
 
-## Layout
+## Install
 
-- `x64/` — plugins for the 64-bit `steamrt64` client.
-- `x86/` — plugins for the 32-bit `ubuntu12_32` client.
+`paws plugins available` lists them, `paws plugins install <name>` installs one. In the TUI it's **Plugins > From collection**.
 
-Every filename, table, field, function, marker and log tag is a Tokyo Ghoul lore term — One-Eyed Owl, One-Eyed King, Aogiri Tree, Anteiku, CCG, Borr, Kakuja, Kakuhou, Rc Cells, fox and clown masks, and the four kagune types. Nothing is a generic English word, and the Lua sources contain no comments.
+By hand: put the `.lua` in `~/.config/SLSsteam/plugins/`, set `Plugins: yes` in `config.yaml` and restart Steam.
 
-| x64 file | x86 file | Role | Auto-installed by paws? |
-|---|---|---|---|
-| `owl.lua` | `oneeyeking.lua` | Download interceptor: depots, decryption keys, MRC resolution | Yes, via the manifest |
-| `clown.lua` | `clown.lua` | Ownership-ticket splicing for apps whose own ticket request fails | No, optional |
-| `borr.lua` | `borr.lua` | Looks up missing depot keys in Sudama's key list | No, optional |
-| `anteiku.lua` | `anteiku.lua` | Saves/restores-warning for `AdditionalDepots` and `DecryptionKeys` | No, optional |
-| `ccg.lua` | `ccg.lua` | Startup/config health check for the download setup | No, optional |
+## obfuscator
 
-Optional plugins share the `Kagune` global namespace and only mark their presence there; they do not hook each other.
+64-bit client only. Hides everything below unless you list the group in `config.yaml`:
 
-## Download interceptor
+```yaml
+ObfuscatorShow: [names, wallet]
+```
 
-SpaceBunny was removed from this collection. Its useful behaviour now lives in our own downloaders as a clean-room implementation:
+| Group | Blanked |
+|---|---|
+| `names` | your display name, friends' names and nicknames, real names, family name, email, phone hint |
+| `wallet` | balance, currency, prices the client itself shows |
+| `region` | country, city and state, IP in the device list |
+| `time` | Steam runs in UTC, so times don't give your timezone away. games started from Steam get UTC too |
+| `adult` | games Steam marks as adult only or sexual: name, art, icon, DLC, achievements, playtime |
 
-- MRC validation rejects HTML, short numbers, zeroes and echoed manifest IDs; `strtoull` preserves 18–20 digit codes.
-- Success cache, per-manifest failure backoff and per-provider cooldown.
-- Two MRC endpoints: the primary `wudrm` HTTPS host and a proxy-style fallback worker.
-- Guarded hooks unlock the mutex even when a hook errors.
-- Depot writes validate the package pointer, limit counts, dedupe IDs, preserve vector fields and refuse empty writes.
+- Art changes at the next Steam start. Pictures you set yourself are kept as `.hidden` in Steam's `grid` folder.
+- Before removing the plugin, set `ObfuscatorShow: [adult]` and start Steam once so the art comes back.
+- It can't touch the store, community and account pages (those are websites), or your login name and SteamID (Steam needs them to sign in).
 
-## Checks done before publishing
+## Renamed plugins
 
-- Every Lua file passes `luajit -bl`.
-- The x64 patterns were checked against `steamrt64/steamclient.so` build `1792618285`.
-- The x86 patterns were checked against `ubuntu12_32/steamclient.so`.
-- The MRC helper logic was exercised with a standalone LuaJIT harness.
-- The Sudama depot-key endpoint and the MRC fallback worker were reached with CLI probes.
-- The ticket-splice RTTI names `14IClientUserMap` and `GetAppOwnershipTicketExtendedData` exist in both x64 and x86 clients; the hook has not been launched in Steam here.
-
-Steam was not launched. The previously working x64 plugin was left in place locally; update the live `download.lua` only when you are ready to test Steam again.
+`owl` and `oneeyeking` are now `download`, `clown` is `ticket`, `borr` is `depotkeys`, `anteiku` is `configguard`, `ccg` is `healthcheck`. Remove the old file if you install one by hand.
 
 ## Credits
 
-- **ciscosweater** — original 32-bit `download.lua`, MIT (see [`LICENSE`](LICENSE)).
-- **niwia and the ASSella contributors** — SpaceBunny's MRC robustness design inspired the clean-room improvements here. No ASSella Lua files remain in this repo.
-- The x64 port and the optional paws plugins are maintained here for paws. External services used by plugins are not part of this repo.
+- ciscosweater: the original 32-bit `download.lua` (MIT, see [LICENSE](LICENSE))
+- niwia and the ASSella contributors: SpaceBunny, whose request handling the downloader's follows
