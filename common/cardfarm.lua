@@ -1,24 +1,12 @@
 -- name: cardfarm
--- author: paws
--- version: 2.0.0
--- desc: the owned-and-in-library list, and idles the game paws asks for through SLSsteam's IdleStatus
+-- author: one-eyed-queen
+-- version: 2026.12.24
+-- desc: lists the games you can farm cards in and idles the one paws asks for
 
--- what it does
---   1. reads every steam library's appmanifest_<appid>.acf files (that's "in the library"), asks
---      SLSsteam which of those apps the account owns (CUser:isSubscribed: "owned"), and writes the
---      intersection to <config>/cache/farm-games.txt as "appid<TAB>name" lines. paws' Card Farmer
---      reads that file, so its list is exactly the games that can be farmed.
---   2. reads <config>/cache/farm-now.txt, written by paws while a farm runs:
---          appid<TAB>minutes<TAB>heartbeat
---      and puts that appid into IdleStatus in SLSsteam's config.yaml. SLSsteam injects IdleStatus as
---      the played game, which is what makes steam hand out card drops. It then asks SLSsteam to
---      reload (the "reloadlua" command in /tmp/SLSsteam.API) so the new IdleStatus takes effect.
---      An empty/missing request - or one whose heartbeat is older than 2 minutes, which means paws
---      is gone - clears IdleStatus again.
---   3. writes <config>/cache/farm-status.txt (appid / applied / updated) so paws can show the
---      idle status in its popup.
-
--- it never hooks anything: it edits one config key and writes a few files.
+-- talks to paws through three files in SLSsteam's cache folder:
+--   farm-games.txt   appid<TAB>name, every library app this account owns (written here)
+--   farm-now.txt     appid<TAB>minutes<TAB>heartbeat, the game to idle (written by paws)
+--   farm-status.txt  what is being idled right now (written here)
 
 CardFarm = CardFarm or { setup = false, last_tick = 0 }
 
@@ -107,7 +95,6 @@ local function cache_file(name)
     return directory .. "/cache/" .. name
 end
 
--- ---- the owned-and-in-library list ------------------------------------------------------------
 local function steam_roots()
     local out, seen = {}, {}
     local function add(path)
@@ -205,7 +192,6 @@ local function rebuild()
     end
 end
 
--- ---- idling: IdleStatus, applied through SLSsteam ---------------------------------------------
 local function current_idle(path)
     local text = read_file(path)
     if not text then

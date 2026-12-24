@@ -82,22 +82,12 @@
     {
       "name": "cardfarm",
       "role": "farm",
-      "steam_arch": 64,
+      "steam_arch": "*",
       "file": "cardfarm.lua",
-      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x64/cardfarm.lua",
-      "sha256": "0a61e0a58d1ba526dd319960f1f69beae366723e9184952a3ace7b0991877b64",
-      "version": "2026.12.21-2",
-      "desc": "owned-and-in-library list, and idles the game paws asks for through SLSsteam's IdleStatus"
-    },
-    {
-      "name": "cardfarm",
-      "role": "farm",
-      "steam_arch": 32,
-      "file": "cardfarm.lua",
-      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x86/cardfarm.lua",
-      "sha256": "0a61e0a58d1ba526dd319960f1f69beae366723e9184952a3ace7b0991877b64",
-      "version": "2026.12.21-2",
-      "desc": "owned-and-in-library list, and idles the game paws asks for through SLSsteam's IdleStatus"
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/cardfarm.lua",
+      "sha256": "a49974624dafb41748c197f63e1673972a728ca9fb04fd8eaba50181174411d5",
+      "version": "2026.12.24",
+      "desc": "lists the games you can farm cards in and idles the one paws asks for"
     }
   ]
 }
