@@ -108,6 +108,19 @@
       "sha256": "4086cec0051340bbf47b391b668a9677fb507b980fbc6161d6143a0b05faaab9",
       "version": "2026.12.25",
       "desc": "needed by the game plugins: tells them when a game starts or stops"
+    },
+    {
+      "name": "gamehooks",
+      "role": "game",
+      "steam_arch": "*",
+      "file": "gamehooks.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/gamehooks.lua",
+      "sha256": "e7f7cb1b26e6dd754e0a2a3f79d1bbb524e9701432d1ada3a637bba958f6f3b3",
+      "version": "2026.12.25",
+      "desc": "runs your own script when a game starts and stops",
+      "requires": [
+        "events"
+      ]
     }
   ]
 }
