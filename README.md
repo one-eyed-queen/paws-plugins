@@ -13,6 +13,7 @@ Lua plugins for [SLSsteam](https://github.com/AceSLS/SLSsteam), installed by [pa
 | `obfuscator` | Blanks personal details and adult games in the client, for streaming and screenshots |
 | `events` | Needed by the plugins below that say so. Tells them when a game starts or stops |
 | `gamehooks` | Runs your own script when a game starts and stops |
+| `lowmem` | Warns when memory is low as a game starts and names the three biggest programs |
 
 `download` and `obfuscator` depend on the client (`x64/`, `x86/`), the rest are in `common/`.
 

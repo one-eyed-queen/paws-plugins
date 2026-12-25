@@ -121,6 +121,19 @@
       "requires": [
         "events"
       ]
+    },
+    {
+      "name": "lowmem",
+      "role": "game",
+      "steam_arch": "*",
+      "file": "lowmem.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/lowmem.lua",
+      "sha256": "0394128d8e9148d754a919f291cb31566358a07441c6fbaf00e9e7e9ab43a8db",
+      "version": "2026.12.25",
+      "desc": "warns when memory is low as a game starts, and says what uses the most",
+      "requires": [
+        "events"
+      ]
     }
   ]
 }
