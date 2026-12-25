@@ -160,6 +160,19 @@
       "requires": [
         "events"
       ]
+    },
+    {
+      "name": "savebackup",
+      "role": "game",
+      "steam_arch": "*",
+      "file": "savebackup.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/savebackup.lua",
+      "sha256": "40000a02dd1806c2eb85b01bf5062af033e393f27478b0ef3d4a868f0854912e",
+      "version": "2026.12.25",
+      "desc": "copies a game's saves when you quit it and keeps the last 10 copies",
+      "requires": [
+        "events"
+      ]
     }
   ]
 }

@@ -16,6 +16,7 @@ Lua plugins for [SLSsteam](https://github.com/AceSLS/SLSsteam), installed by [pa
 | `lowmem` | Warns when memory is low as a game starts and names the three biggest programs |
 | `nowplaying` | Writes the running game to `cache/nowplaying.json`, for a status bar or a website |
 | `playlog` | Keeps a history of what you played and for how long in `playlog.tsv` |
+| `savebackup` | Copies a game's saves when you quit it, keeps the last 10 |
 
 `download` and `obfuscator` depend on the client (`x64/`, `x86/`), the rest are in `common/`.
 
