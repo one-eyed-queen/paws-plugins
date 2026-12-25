@@ -147,6 +147,19 @@
       "requires": [
         "events"
       ]
+    },
+    {
+      "name": "playlog",
+      "role": "game",
+      "steam_arch": "*",
+      "file": "playlog.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/playlog.lua",
+      "sha256": "171bcbc90930502a6314483083863da51e1dbf40c77e4db7eed6bd2100da168d",
+      "version": "2026.12.25",
+      "desc": "keeps your own history of what you played and for how long",
+      "requires": [
+        "events"
+      ]
     }
   ]
 }
