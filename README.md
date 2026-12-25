@@ -20,6 +20,7 @@ Lua plugins for [SLSsteam](https://github.com/AceSLS/SLSsteam), installed by [pa
 | `downloaddone` | Tells you when a download finished, can put the PC to sleep after the last one |
 | `breaktime` | Reminds you to take a break |
 | `holdupdates` | Keeps the games you list on the version they have, for mods |
+| `packetlog` | For plugin authors: logs the shape of Steam's messages, never their content |
 
 `download` and `obfuscator` depend on the client (`x64/`, `x86/`), the rest are in `common/`.
 

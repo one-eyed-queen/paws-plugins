@@ -212,6 +212,19 @@
       "requires": [
         "events"
       ]
+    },
+    {
+      "name": "packetlog",
+      "role": "dev",
+      "steam_arch": "*",
+      "file": "packetlog.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/packetlog.lua",
+      "sha256": "8eb1bd8a9703c346f715139822524342c4fd1012a3efe9a405f731f00d3c4631",
+      "version": "2026.12.25",
+      "desc": "for plugin authors, logs the shape of steam's messages without their content",
+      "requires": [
+        "events"
+      ]
     }
   ]
 }
