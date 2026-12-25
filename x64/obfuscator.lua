@@ -1,6 +1,6 @@
 -- name: obfuscator
 -- author: one-eyed-queen
--- version: 2026.12.25
+-- version: 2026.12.25.1
 -- desc: blanks names, wallet, prices, region and adult games in the steam client, for streaming and screenshots
 
 -- everything is hidden by default. to keep a group visible list it in SLSsteam's config.yaml:
@@ -405,6 +405,8 @@ Obfuscator.configLoaded = function()
 	local show = {}
 	local ok, groups = pcall(function() return SLS.config:getStringList("ObfuscatorShow") end)
 	for _, group in ipairs(ok and type(groups) == "table" and groups or {}) do show[group:lower()] = true end
+	-- obsmode, while OBS is closed. adult games stay hidden: their art needs a steam restart to change
+	if Obfuscator.paused then show.names, show.wallet, show.region, show.time = true, true, true, true end
 	Obfuscator.show = show
 	-- the ui runs in processes steam starts later, they inherit this
 	if not show.time then

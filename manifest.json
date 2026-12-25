@@ -95,8 +95,8 @@
       "steam_arch": 64,
       "file": "obfuscator.lua",
       "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x64/obfuscator.lua",
-      "sha256": "502c23d073cd0e93b76bbaceea9838331f6d4a75311baa33ebeb0b4d1255045b",
-      "version": "2026.12.25",
+      "sha256": "8bd6cda302f11105094d39abc8119c0a4aa4627a61edf50ee6e758a890de98c3",
+      "version": "2026.12.25.1",
       "desc": "blanks names, wallet, prices, region and adult games in the steam client"
     },
     {
@@ -224,6 +224,20 @@
       "desc": "for plugin authors, logs the shape of steam's messages without their content",
       "requires": [
         "events"
+      ]
+    },
+    {
+      "name": "obsmode",
+      "role": "privacy",
+      "steam_arch": 64,
+      "file": "obsmode.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x64/obsmode.lua",
+      "sha256": "2cf328058ac2f7f0791f62e8dadf65ffb2691fba7f315e1b1749f2f7a01df0b3",
+      "version": "2026.12.25",
+      "desc": "names, wallet, region and time only get hidden while OBS is open",
+      "requires": [
+        "events",
+        "obfuscator"
       ]
     }
   ]
