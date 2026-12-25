@@ -186,6 +186,19 @@
       "requires": [
         "events"
       ]
+    },
+    {
+      "name": "breaktime",
+      "role": "game",
+      "steam_arch": "*",
+      "file": "breaktime.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/breaktime.lua",
+      "sha256": "dd44f61a8052d1f08c200d9f7e4dd948c9b76a1b3b0cb33077915f18459c853c",
+      "version": "2026.12.25",
+      "desc": "reminds you to take a break every 2 hours of playing",
+      "requires": [
+        "events"
+      ]
     }
   ]
 }
