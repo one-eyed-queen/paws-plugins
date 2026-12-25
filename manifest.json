@@ -199,6 +199,19 @@
       "requires": [
         "events"
       ]
+    },
+    {
+      "name": "holdupdates",
+      "role": "updates",
+      "steam_arch": "*",
+      "file": "holdupdates.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/holdupdates.lua",
+      "sha256": "5b7745ac92c03f7c5699d34377418b2e8faf6eb88dd0a3763684f8425d1be7c2",
+      "version": "2026.12.25",
+      "desc": "keeps the games you list on the version they have, for mods",
+      "requires": [
+        "events"
+      ]
     }
   ]
 }
