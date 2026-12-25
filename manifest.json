@@ -173,6 +173,19 @@
       "requires": [
         "events"
       ]
+    },
+    {
+      "name": "downloaddone",
+      "role": "download",
+      "steam_arch": "*",
+      "file": "downloaddone.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/downloaddone.lua",
+      "sha256": "bf063703f8dd97bd1a96437ad4ee08e70d2e5cec191f9b7b2a45d7c155c8712c",
+      "version": "2026.12.25",
+      "desc": "tells you when a download finished, and can put the pc to sleep after the last one",
+      "requires": [
+        "events"
+      ]
     }
   ]
 }
