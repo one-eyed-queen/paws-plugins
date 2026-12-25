@@ -11,6 +11,7 @@ Lua plugins for [SLSsteam](https://github.com/AceSLS/SLSsteam), installed by [pa
 | `healthcheck` | Checks the download setup when Steam starts and when the config changes |
 | `cardfarm` | Lists the games you can farm cards in and idles the one paws asks for |
 | `obfuscator` | Blanks personal details and adult games in the client, for streaming and screenshots |
+| `events` | Needed by the plugins below that say so. Tells them when a game starts or stops |
 
 `download` and `obfuscator` depend on the client (`x64/`, `x86/`), the rest are in `common/`.
 

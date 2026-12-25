@@ -98,6 +98,16 @@
       "sha256": "502c23d073cd0e93b76bbaceea9838331f6d4a75311baa33ebeb0b4d1255045b",
       "version": "2026.12.25",
       "desc": "blanks names, wallet, prices, region and adult games in the steam client"
+    },
+    {
+      "name": "events",
+      "role": "base",
+      "steam_arch": "*",
+      "file": "events.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/events.lua",
+      "sha256": "4086cec0051340bbf47b391b668a9677fb507b980fbc6161d6143a0b05faaab9",
+      "version": "2026.12.25",
+      "desc": "needed by the game plugins: tells them when a game starts or stops"
     }
   ]
 }
