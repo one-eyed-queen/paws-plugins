@@ -134,6 +134,19 @@
       "requires": [
         "events"
       ]
+    },
+    {
+      "name": "nowplaying",
+      "role": "game",
+      "steam_arch": "*",
+      "file": "nowplaying.lua",
+      "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/common/nowplaying.lua",
+      "sha256": "8d7c08de4f4ffdf225e4a9fc12732fb6b0971df93b62e49b3ae6dd72c5fe813d",
+      "version": "2026.12.25",
+      "desc": "writes the running game to cache/nowplaying.json, for a status bar or a website",
+      "requires": [
+        "events"
+      ]
     }
   ]
 }

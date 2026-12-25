@@ -14,6 +14,7 @@ Lua plugins for [SLSsteam](https://github.com/AceSLS/SLSsteam), installed by [pa
 | `events` | Needed by the plugins below that say so. Tells them when a game starts or stops |
 | `gamehooks` | Runs your own script when a game starts and stops |
 | `lowmem` | Warns when memory is low as a game starts and names the three biggest programs |
+| `nowplaying` | Writes the running game to `cache/nowplaying.json`, for a status bar or a website |
 
 `download` and `obfuscator` depend on the client (`x64/`, `x86/`), the rest are in `common/`.
 
