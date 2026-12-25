@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "repo": "https://github.com/one-eyed-queen/paws-plugins",
   "entries": [
     {
@@ -95,8 +95,8 @@
       "steam_arch": 64,
       "file": "obfuscator.lua",
       "url": "https://raw.githubusercontent.com/one-eyed-queen/paws-plugins/main/x64/obfuscator.lua",
-      "sha256": "b4bf46a0cd36a09aa1bb99dde04261e0ccb9e9a05e48df1e38b5b6465c370dea",
-      "version": "2026.12.24",
+      "sha256": "502c23d073cd0e93b76bbaceea9838331f6d4a75311baa33ebeb0b4d1255045b",
+      "version": "2026.12.25",
       "desc": "blanks names, wallet, prices, region and adult games in the steam client"
     }
   ]

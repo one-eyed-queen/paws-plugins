@@ -1,6 +1,6 @@
 -- name: obfuscator
 -- author: one-eyed-queen
--- version: 2026.12.24
+-- version: 2026.12.25
 -- desc: blanks names, wallet, prices, region and adult games in the steam client, for streaming and screenshots
 
 -- everything is hidden by default. to keep a group visible list it in SLSsteam's config.yaml:
@@ -22,7 +22,7 @@ int mkdir(const char*, unsigned int);
 typedef uint8_t*(*SerializeLibrary_t)(void*, uint8_t*, void*);
 typedef int(*CachedSize_t)(void*);
 typedef bool(*GetDLCDataByIndex_t)(void*, uint32_t, uint32_t, uint32_t*, bool*, char*, int);
-typedef const char*(*GetAchievementDisplayAttribute_t)(void*, const uint64_t*, const char*, const char*, bool);
+typedef const char*(*GetAchievementDisplayAttribute_t)(void*, uint64_t, const char*, const char*, bool);
 ]]
 
 Obfuscator.show = {}
@@ -394,7 +394,7 @@ local function hookAchievements()
 		local text = nil
 		withLock(function()
 			text = Obfuscator.getAchievement.original(stats, game, name, attribute, flag)
-			if text ~= nil and Obfuscator.adult[tonumber(game[0] % 0x1000000)] and not Obfuscator.show.adult then text = NOTHING end
+			if text ~= nil and Obfuscator.adult[tonumber(game % 0x1000000)] and not Obfuscator.show.adult then text = NOTHING end
 		end)
 		return text
 	end)
