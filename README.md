@@ -11,7 +11,7 @@ Lua plugins for [SLSsteam](https://github.com/AceSLS/SLSsteam), installed by [pa
 | `healthcheck` | Checks the download setup when Steam starts and when the config changes |
 | `cardfarm` | Lists the games you can farm cards in and idles the one paws asks for |
 | `obfuscator` | Blanks personal details and adult games in the client, for streaming and screenshots |
-| `events` | Needed by the plugins below that say so. Tells them when a game starts or stops |
+| `events` | Needed by the plugins below, tells them when a game starts or stops |
 | `gamehooks` | Runs your own script when a game starts and stops |
 | `lowmem` | Warns when memory is low as a game starts and names the three biggest programs |
 | `nowplaying` | Writes the running game to `cache/nowplaying.json`, for a status bar or a website |
@@ -23,13 +23,38 @@ Lua plugins for [SLSsteam](https://github.com/AceSLS/SLSsteam), installed by [pa
 | `packetlog` | For plugin authors: logs the shape of Steam's messages, never their content |
 | `obsmode` | Makes the obfuscator hide names, wallet, region and time only while OBS is open |
 
-`download` and `obfuscator` depend on the client (`x64/`, `x86/`), the rest are in `common/`.
+`download`, `obfuscator` and `obsmode` depend on the client (`x64/`, `x86/`), the rest are in `common/`. The plugins below `events` need it, and `obsmode` needs `obfuscator` too. paws installs those with them, by hand you add them yourself.
 
 ## Install
 
 `paws plugins available` lists them, `paws plugins install <name>` installs one. In the TUI it's **Plugins > From collection**.
 
 By hand: put the `.lua` in `~/.config/SLSsteam/plugins/`, set `Plugins: yes` in `config.yaml` and restart Steam.
+
+## Game plugins
+
+They run off Steam's own messages, so they do nothing while Steam is offline. All settings go in `config.yaml` and are optional, except the two lists:
+
+```yaml
+SaveBackup:            # savebackup: the save folder per appid
+  322330: ~/.klei/DoNotStarveTogether
+HoldUpdates: [322330]  # holdupdates
+LowMemory: 1500        # lowmem: warn below this many MB
+BreakHours: 2          # breaktime, 0 turns it off
+DownloadDone: sleep    # downloaddone: sleep a minute after the last download
+```
+
+- `gamehooks` calls `~/.config/SLSsteam/gamehooks.sh` with `start` or `stop`, the appid and the name. It runs outside Steam's container, so `systemctl`, `hyprctl` and the like work:
+
+  ```bash
+  case $1 in
+    start) hyprctl keyword animations:enabled 0 ;;
+    stop)  hyprctl reload ;;
+  esac
+  ```
+- `savebackup` puts the copies in `~/.config/SLSsteam/saves/<appid>/`. To restore one, close the game and unpack it next to the save folder.
+- `holdupdates` can't stop an update Steam already knows about. Let the game update once, then list it. Online games may refuse to connect with an old version.
+- `obsmode`: open OBS before Steam. What Steam loaded earlier stays visible until you restart it. Adult games are always hidden.
 
 ## obfuscator
 
